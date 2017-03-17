@@ -1,7 +1,7 @@
 CSCN files are easily editable text files (since the syntax is understood).
 
 
-### **Data types**
+## **Data types**
 
 The data types used in scene files are these ones :
 * _int_ : a simple integer.
@@ -17,7 +17,7 @@ The data types used in scene files are these ones :
 * _folder_ : a string, wrapped into double quotes ( " ), containing a folder path.
 
 
-### **Sections**
+## **Sections**
 
 ### **Description**
 
