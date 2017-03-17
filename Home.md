@@ -310,46 +310,46 @@ The two operands can be one of the following values :
 
 1. 'type' : _value_
     Variable type name, can be :
-    * int : 1 signed integer.
-    * uint : 1 unsigned integer.
-    * float : 1 simple precision floating point number.
-    * double : 1 double precision floating point number.
-    * vec2i : 2 signed integers.
-    * vec3i : 3 signed integers.
-    * vec4i : 4 signed integers.
-    * vec2f : 2 simple precision floating point numbers.
-    * vec3f : 3 simple precision floating point numbers.
-    * vec4f : 4 simple precision floating point numbers.
-    * vec2d : 2 double precision floating point numbers.
-    * vec3d : 3 double precision floating point numbers.
-    * vec4d : 4 double precision floating point numbers.
-    * mat2x2i : 2x2 signed integers matrix.
-    * mat2x3i : 2x3 signed integers matrix.
-    * mat2x4i : 2x4 signed integers matrix.
-    * mat3x2i : 3x2 signed integers matrix.
-    * mat3x3i : 3x3 signed integers matrix.
-    * mat3x4i : 3x4 signed integers matrix.
-    * mat4x2i : 4x2 signed integers matrix.
-    * mat4x3i : 4x3 signed integers matrix.
-    * mat4x4i : 4x4 signed integers matrix.
-    * mat2x2f : 2x2 simple precision floating point numbers matrix.
-    * mat2x3f : 2x3 simple precision floating point numbers matrix.
-    * mat2x4f : 2x4 simple precision floating point numbers matrix.
-    * mat3x2f : 3x2 simple precision floating point numbers matrix.
-    * mat3x3f : 3x3 simple precision floating point numbers matrix.
-    * mat3x4f : 3x4 simple precision floating point numbers matrix.
-    * mat4x2f : 4x2 simple precision floating point numbers matrix.
-    * mat4x3f : 4x3 simple precision floating point numbers matrix.
-    * mat4x4f : 4x4 simple precision floating point numbers matrix.
-    * mat2x2d : 2x2 double precision floating point numbers matrix.
-    * mat2x3d : 2x3 double precision floating point numbers matrix.
-    * mat2x4d : 2x4 double precision floating point numbers matrix.
-    * mat3x2d : 3x2 double precision floating point numbers matrix.
-    * mat3x3d : 3x3 double precision floating point numbers matrix.
-    * mat3x4d : 3x4 double precision floating point numbers matrix.
-    * mat4x2d : 4x2 double precision floating point numbers matrix.
-    * mat4x3d : 4x3 double precision floating point numbers matrix.
-    * mat4x4d : 4x4 double precision floating point numbers matrix.
+    * _int_ : 1 signed integer.
+    * _uint_ : 1 unsigned integer.
+    * _float_ : 1 simple precision floating point number.
+    * _double_ : 1 double precision floating point number.
+    * _vec2i_ : 2 signed integers.
+    * _vec3i_ : 3 signed integers.
+    * _vec4i_ : 4 signed integers.
+    * _vec2f_ : 2 simple precision floating point numbers.
+    * _vec3f_ : 3 simple precision floating point numbers.
+    * _vec4f_ : 4 simple precision floating point numbers.
+    * _vec2d_ : 2 double precision floating point numbers.
+    * _vec3d_ : 3 double precision floating point numbers.
+    * _vec4d_ : 4 double precision floating point numbers.
+    * _mat2x2i_ : 2x2 signed integers matrix.
+    * _mat2x3i_ : 2x3 signed integers matrix.
+    * _mat2x4i_ : 2x4 signed integers matrix.
+    * _mat3x2i_ : 3x2 signed integers matrix.
+    * _mat3x3i_ : 3x3 signed integers matrix.
+    * _mat3x4i_ : 3x4 signed integers matrix.
+    * _mat4x2i_ : 4x2 signed integers matrix.
+    * _mat4x3i_ : 4x3 signed integers matrix.
+    * _mat4x4i_ : 4x4 signed integers matrix.
+    * _mat2x2f_ : 2x2 simple precision floating point numbers matrix.
+    * _mat2x3f_ : 2x3 simple precision floating point numbers matrix.
+    * _mat2x4f_ : 2x4 simple precision floating point numbers matrix.
+    * _mat3x2f_ : 3x2 simple precision floating point numbers matrix.
+    * _mat3x3f_ : 3x3 simple precision floating point numbers matrix.
+    * _mat3x4f_ : 3x4 simple precision floating point numbers matrix.
+    * _mat4x2f_ : 4x2 simple precision floating point numbers matrix.
+    * _mat4x3f_ : 4x3 simple precision floating point numbers matrix.
+    * _mat4x4f_ : 4x4 simple precision floating point numbers matrix.
+    * _mat2x2d_ : 2x2 double precision floating point numbers matrix.
+    * _mat2x3d_ : 2x3 double precision floating point numbers matrix.
+    * _mat2x4d_ : 2x4 double precision floating point numbers matrix.
+    * _mat3x2d_ : 3x2 double precision floating point numbers matrix.
+    * _mat3x3d_ : 3x3 double precision floating point numbers matrix.
+    * _mat3x4d_ : 3x4 double precision floating point numbers matrix.
+    * _mat4x2d_ : 4x2 double precision floating point numbers matrix.
+    * _mat4x3d_ : 4x3 double precision floating point numbers matrix.
+    * _mat4x4d_ : 4x4 double precision floating point numbers matrix.
 2. 'count' : _int_
     Variable occurences count (array size).
 3. 'value' :
