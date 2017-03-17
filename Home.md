@@ -294,7 +294,7 @@ The two operands can be one of the following values :
 
 ### G - 'constants_buffer' section
 
-# 'shaders' : _bitwise ORed values_
+#### 'shaders' : _bitwise ORed values_
     Shader types to which this buffer applies, can be one of:
     * vertex
     * hull
@@ -302,7 +302,7 @@ The two operands can be one of the following values :
     * geometry
     * pixel
     * compute
-# 'variable' : _name_, _new section_
+#### 'variable' : _name_, _new section_
     Defines a new section describing a variable for this buffer.
 
 
