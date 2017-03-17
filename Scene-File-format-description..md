@@ -4,17 +4,17 @@ CSCN files are easily editable text files (since the syntax is understood).
 ### **Data types**
 
 The data types used in scene files are these ones :
-* int : a simple integer.
-* real : a floating point number, using dot ( . ) as the decimals separator.
-* 2, 3, 4 ints : 2, 3 or 4 integers, separated by commas ( , ) or spaces (   ).
-* 2, 3, 4 reals : 2, 3 or 4 floating point numbers, separated by commas ( , ) or spaces (   ).
-* size : 2 integers greater than or equal to 0.
-* 2x2, 3x3, 4x4 reals matrix : 2, 3 or 4 groups separated by semi colons ( ; ) of 2, 3 or 4 floating point numbers separated by commas ( , ) or spaces (   ).
-* colour : the four (RGBA) components of colour, expressed in floating point numbers between 0.0 et 1.0.
-* value : a string corresponding to a predefined value.
-* name : a string, wrapped into double quotes ( " ).
-* file : a string, wrapped into double quotes ( " ), containing a file name and path.
-* folder : a string, wrapped into double quotes ( " ), containing a folder path.
+* _int_ : a simple integer.
+* _real_ : a floating point number, using dot ( . ) as the decimals separator.
+* _2, 3, 4 ints_ : 2, 3 or 4 integers, separated by commas ( , ) or spaces (   ).
+* _2, 3, 4 reals_ : 2, 3 or 4 floating point numbers, separated by commas ( , ) or spaces (   ).
+* _size_ : 2 integers greater than or equal to 0.
+* _2x2, 3x3, 4x4 reals matrix_ : 2, 3 or 4 groups separated by semi colons ( ; ) of 2, 3 or 4 floating point numbers separated by commas ( , ) or spaces (   ).
+* _colour_ : the four (RGBA) components of colour, expressed in floating point numbers between 0.0 et 1.0.
+* _value_ : a string corresponding to a predefined value.
+* _name_ : a string, wrapped into double quotes ( " ).
+* _file_ : a string, wrapped into double quotes ( " ), containing a file name and path.
+* _folder_ : a string, wrapped into double quotes ( " ), containing a folder path.
 
 
 ### **Sections**
@@ -135,37 +135,31 @@ Materials can be multi-pass, so you can declare more than one pass subsection.
     Tells the pass is two sided (true) or not (false).
 8. 'blend_func' : src : _value_, dst : _value_
     The two functions (source and destination) used during alpha blending :
-    * zero : The target (src or dst) won't be used during alpha blending.
-    * one : The target (src or dst) will be the only one used.
-    * src_colour : The target colour will be the source colour (dst only).
-    * inv_src_colour : The target colour will be one minus the source colour (dst only).
-    * dst_colour : The target colour will be the destination colour (src only).
-    * inv_dst_colour : The target colour will be one minus the destination colour (src only).
-    * src_alpha : The target alpha will be the source alpha (dst only).
-    * inv_src_alpha : The target alpha will be one minus the source alpha (dst only).
-    * dst_alpha : The target alpha will be the destination alpha (src only).
-    * inv_dst_alpha : The target alpha will be one minus the destination alpha (src only).
-    * constant : 
-    * inv_constant : 
-    * src_alpha_sat : Sets source alpha to 1.
-    * src1_colour : 
-    * inv_src1_colour : 
-    * src1_alpha : 
-    * inv_src1_alpha : 
+    * _zero_ : The target (src or dst) won't be used during alpha blending.
+    * _one_ : The target (src or dst) will be the only one used.
+    * _src_colour_ : The target colour will be the source colour (dst only).
+    * _inv_src_colour_ : The target colour will be one minus the source colour (dst only).
+    * _dst_colour_ : The target colour will be the destination colour (src only).
+    * _inv_dst_colour_ : The target colour will be one minus the destination colour (src only).
+    * _src_alpha_ : The target alpha will be the source alpha (dst only).
+    * _inv_src_alpha_ : The target alpha will be one minus the source alpha (dst only).
+    * _dst_alpha_ : The target alpha will be the destination alpha (src only).
+    * _inv_dst_alpha_ : The target alpha will be one minus the destination alpha (src only).
+    * _src_alpha_sat_ : Sets source alpha to 1.
 9. 'texture_unit' : _new section_
     Defines a new section describing a texture unit.
 10. 'gl_shader_program' : _new section_
     Defines a new section describing a GLSL shader program.
 11. 'alpha_blend_mode' : _value_
     Alpha blending mode name, can be one of:
-    * none : No alpha blending.
-    * additive : Source and destination alpha values are added.
-    * multiplicative : Source and destination alpha values are multiplied.
+    * _none_ : No alpha blending.
+    * _additive_ : Source and destination alpha values are added.
+    * _multiplicative_ : Source and destination alpha values are multiplied.
 12 'colour_blend_mode' : _value_
     Colour blending mode name, can be one of:
-    * none : No colour blending.
-    * additive : Source and destination colour values are added.
-    * multiplicative : Source and destination colour values are multiplied.
+    * _none_ : No colour blending.
+    * _additive_ : Source and destination colour values are added.
+    * _multiplicative_ : Source and destination colour values are multiplied.
 
 
 ### D - 'texture_unit' section
@@ -178,70 +172,70 @@ Materials can be multi-pass, so you can declare more than one pass subsection.
     Defines the base blending colour.
 4. 'map_type' : _value_
     Defines the way the texture is mapped to the object :
-    * none : No effect.
-    * reflection : reflection mapping.
-    * sphere : sphere mapping.
+    * _none_ : No effect.
+    * _reflection_ : reflection mapping.
+    * _sphere_ : sphere mapping.
 5. 'alpha_func' : func : _value_ ref-val: _real_
     Defines the way alpha rejection is applied to the texture.
     The second parameter is the reference value used in alpha rejection function.
     The first parameter values can be :
-    * always : The sample colour is always applied.
-    * less : The sample colour is applied if its alpha component is less than the second parameter.
-    * less_or_equal : The sample colour is applied if its alpha component is less than or equal to the second parameter.
-    * equal : The sample colour is applied if its alpha component is equal to the second parameter.
-    * not_equal : The sample colour is applied if its alpha component is different from the second parameter.
-    * greater_or_equal : The sample colour is applied if its alpha component is greater than or equal to the second parameter.
-    * greater : The sample colour is applied if its alpha component is greater than the second parameter.
-    * never : The sample colour is never applied.
+    * _always_ : The sample colour is always applied.
+    * _less_ : The sample colour is applied if its alpha component is less than the second parameter.
+    * _less_or_equal_ : The sample colour is applied if its alpha component is less than or equal to the second parameter.
+    * _equal_ : The sample colour is applied if its alpha component is equal to the second parameter.
+    * _not_equal_ : The sample colour is applied if its alpha component is different from the second parameter.
+    * _greater_or_equal_ : The sample colour is applied if its alpha component is greater than or equal to the second parameter.
+    * _greater_ : The sample colour is applied if its alpha component is greater than the second parameter.
+    * _never_ : The sample colour is never applied.
 6. 'rgb_blend' : func : _value_ Arg0 : _value_ Arg1 : _value_
     Defines the texture behaviour during colour blending.
     The first parameter is the blending function, the two other ones are the operands (Arg0 and Arg1) of this function.
     The firs parameter can take one of the following values :
-    * none : None of the two operands is used.
-    * first_arg : Returns Arg0.
-    * add : Returns Arg0 + Arg1.
-    * add_signed : Returns Arg0 + Arg1 - 0.5.
-    * modulate : Returns Arg0 x Arg1.
-    * subtract : Returns Arg0 - Arg1.
-    * dot3_rgb : Returns 4 x [((Arg0r - 0.5) x (Arg1r - 0.5)) + ((Arg0g - 0.5) x (Arg1g - 0.5)) + ((Arg0b - 0.5) x (Arg1b - 0.5))].
-    * dot3_rgba : Returns 4 x [((Arg0r - 0.5) x (Arg1r - 0.5)) + ((Arg0g - 0.5) x (Arg1g - 0.5)) + ((Arg0b - 0.5) x (Arg1b - 0.5))].
+    * _none_ : None of the two operands is used.
+    * _first_arg_ : Returns Arg0.
+    * _add_ : Returns Arg0 + Arg1.
+    * _add_signed_ : Returns Arg0 + Arg1 - 0.5.
+    * _modulate_ : Returns Arg0 x Arg1.
+    * _subtract_ : Returns Arg0 - Arg1.
+    * _dot3_rgb_ : Returns 4 x [((Arg0r - 0.5) x (Arg1r - 0.5)) + ((Arg0g - 0.5) x (Arg1g - 0.5)) + ((Arg0b - 0.5) x (Arg1b - 0.5))].
+    * _dot3_rgba_ : Returns 4 x [((Arg0r - 0.5) x (Arg1r - 0.5)) + ((Arg0g - 0.5) x (Arg1g - 0.5)) + ((Arg0b - 0.5) x (Arg1b - 0.5))].
 The two operands can be one of the following values :
-    * texture : 
-    * texture0 : 
-    * texture1 : 
-    * texture2 : 
-    * texture3 : 
-    * constant : 
-    * diffuse : 
-    * previous : 
+    * _texture_ : The current texture colour
+    * _texture0_ : The first texture colour
+    * _texture1_ : The second texture colour
+    * _texture2_ : The third texture colour
+    * _texture3_ : The fourth texture colour
+    * _constant_ : 
+    * _diffuse_ : 
+    * _previous_ : 
 7. 'alpha_blend' : func : _value_ Arg0 : _value_ Arg1 : _value_
     Defines the texture behaviour during alpha blending.
     The first parameter is the blending function, the two other ones are the operands (Arg0 and Arg1) of this function.
     The first parameter can take one of the following values :
-    * none : None of the two operands is used.
-    * first_arg : Returns Arg0.
-    * add : Returns Arg0 + Arg1.
-    * add_signed : Returns Arg0 + Arg1 - 0.5.
-    * modulate : Returns Arg0 x Arg1.
-    * subtract : Returns Arg0 - Arg1.
+    * _none_ : None of the two operands is used.
+    * _first_arg_ : Returns Arg0.
+    * _add_ : Returns Arg0 + Arg1.
+    * _add_signed_ : Returns Arg0 + Arg1 - 0.5.
+    * _modulate_ : Returns Arg0 x Arg1.
+    * _subtract_ : Returns Arg0 - Arg1.
 The two operands can be one of the following values :
-    * texture : 
-    * texture0 : 
-    * texture1 : 
-    * texture2 : 
-    * texture3 : 
-    * constant : 
-    * diffuse : 
-    * previous : 
+    * _texture_ : The current texture colour
+    * _texture0_ : The first texture colour
+    * _texture1_ : The second texture colour
+    * _texture2_ : The third texture colour
+    * _texture3_ : The fourth texture colour
+    * _constant_ : 
+    * _diffuse_ : 
+    * _previous_ : 
 8. 'channel' : _value_
     The channel at which the texture is bound. Can be one of the following :
-    * colour : Base colour.
-    * ambient : Ambient lighting colour.
-    * diffuse : Diffuse lighting colour.
-    * normal : Normals.
-    * specular : Specular lighting colour.
-    * opacity : Opacity.
-    * gloss : Specular exponent.
+    * _colour_ : Base colour.
+    * _ambient_ : Ambient lighting colour.
+    * _diffuse_ : Diffuse lighting colour.
+    * _normal_ : Normals.
+    * _specular_ : Specular lighting colour.
+    * _opacity_ : Opacity.
+    * _gloss_ : Specular exponent.
 9. 'sampler' : _name_
     Defines the sampler object used by the texture.
 
@@ -270,22 +264,22 @@ The two operands can be one of the following values :
     Creates a new variable of sample (1D, 2D, ...) type, for the pixel shader.
 3. 'input_type' : _value_
     Defines the input faces data type, for geometry shader. Can be one of the following :
-    * points : Points.
-    * lines : Disjoint lines.
-    * line_loop : Joint lines loop.
-    * line_strip : Joint lines.
-    * triangles : Disjoint triangles.
-    * triangle_strip : Joint triangles.
-    * triangle_fan : Triangles joint using the first point.
-    * quads : Disjoint quads.
-    * quad_strip : Joint quads.
-    * polygon : Polygons.
+    * _points_ : Points.
+    * _lines_ : Disjoint lines.
+    * _line_loop_ : Joint lines loop.
+    * _line_strip_ : Joint lines.
+    * _triangles_ : Disjoint triangles.
+    * _triangle_strip_ : Joint triangles.
+    * _triangle_fan_ : Triangles joint using the first point.
+    * _quads_ : Disjoint quads.
+    * _quad_strip_ : Joint quads.
+    * _polygon_ : Polygons.
 4. 'output_type' : _value_
     Defines the geometry chader output data type. Can be one of the following :
-    * points : Points.
-    * line_strip : Joint lines.
-    * triangle_strip : Joint triangles.
-    * quad_strip : Joint quads.
+    * _points_ : Points.
+    * _line_strip_ : Joint lines.
+    * _triangle_strip_ : Joint triangles.
+    * _quad_strip_ : Joint quads.
 5. 'output_vtx_count' : _int_
     Defines the geometry shader output vertices.
 6. 'variable' : _new section_
@@ -296,12 +290,12 @@ The two operands can be one of the following values :
 
 #### 'shaders' : _bitwise ORed values_
     Shader types to which this buffer applies, can be one of:
-    * vertex
-    * hull
-    * domain
-    * geometry
-    * pixel
-    * compute
+    * _vertex_
+    * _hull_
+    * _domain_
+    * _geometry_
+    * _pixel_
+    * _compute_
 #### 'variable' : _name_, _new section_
     Defines a new section describing a variable for this buffer.
 
@@ -411,9 +405,9 @@ The two operands can be one of the following values :
 
 1. 'type' : _value_
     Three light source types exist in Castor3D :
-    * directional : directional light (like the sun).
-    * point_light : a positioned source which emits in all directions.
-    * spot_light : a positioned source which emits in an oriented cone.
+    * _directional_ : directional light (like the sun).
+    * _point_light_ : a positioned source which emits in all directions.
+    * _spot_light_ : a positioned source which emits in an oriented cone.
 2. 'colour' : _3 reals_
     Defines the colour RGB components for this source.
 3. 'intensity' : _3 reals_
@@ -450,27 +444,23 @@ The two operands can be one of the following values :
 
 1. 'type' : _name_
     Mesh type name, one of :
-    * custom : manually defined mesh or imported mesh.
-    * cube : a cube, user must then define its three dimensions.
-    * cone : a cone, user must then define its radius and height.
-    * cylinder : a cylinder, user must then define its radius and height.
-    * sphere : a sphere with quad faces, user must then define the subdivisions count and the radius.
-    * icosahedron : a sphere with triangular faces, user must then define the subdivisions count and the radius.
-    * torus : a torus, user must then define the internal and external subdivisions count and the internal and external radius.
-    * plane : a plane, user must then define the width and depth subdivisions count and the width and depth.
-2. 'normals' : _value_
-    The mesh normals type :
-    * flat : normals per face.
-    * smooth : normals per vertex.
+    * _custom_ : manually defined mesh or imported mesh.
+    * _cube_ : a cube, user must then define its three dimensions.
+    * _cone_ : a cone, user must then define its radius and height.
+    * _cylinder_ : a cylinder, user must then define its radius and height.
+    * _sphere_ : a sphere with quad faces, user must then define the subdivisions count and the radius.
+    * _icosahedron_ : a sphere with triangular faces, user must then define the subdivisions count and the radius.
+    * _torus_ : a torus, user must then define the internal and external subdivisions count and the internal and external radius.
+    * _plane_ : a plane, user must then define the width and depth subdivisions count and the width and depth.
 3. 'submesh' : _new section_
     Defines a new section describing a submesh. Only if the mesh type is custom.
 4. 'import' : _file_ <_options_>
     Allows import of mesh data from a file, in CMSH file format or any format supported by Castor3D import plug-ins.
     Only if the mesh type is custom.
     This directive can accept few optional parameters :
-    * smooth_normals : Computes normals per vertex during import.
-    * flat_normals : Computes normals per face during the import.
-    * tangent_space : Computes tangent space informations (tangent and bi-tangent) during import.
+    * _smooth_normals_ : Computes normals per vertex during import.
+    * _flat_normals_ : Computes normals per face during the import.
+    * _tangent_space_ : Computes tangent space informations (tangent and bi-tangent) during import.
 5. 'division' : _name_ _int_
     Allows the mesh subdivision, using a supported Castor3D divider plug-in algorithm.
     The second parameter is the application count of the algorithm (its applied recursively).
@@ -529,16 +519,16 @@ Allows the definition of billboards that share the same material and dimensions.
     Defines the parent CameraNode.
 2. 'primitive' : _value_
     Defines the display type. Can be one of :
-    * points : Points.
-    * lines : Disjointed lines.
-    * line_loop : Jointed lines loop.
-    * line_strip : Joined lines.
-    * triangles : Disjointed triangles.
-    * triangle_strip : Jointed triangles.
-    * triangle_fan : Triangles jointed using the first point.
-    * quads : Disjointed quads.
-    * quad_strip : Jointed quads.
-    * polygon : Polygons.
+    * _points_ : Points.
+    * _lines_ : Disjointed lines.
+    * _line_loop_ : Jointed lines loop.
+    * _line_strip_ : Joined lines.
+    * _triangles_ : Disjointed triangles.
+    * _triangle_strip_ : Jointed triangles.
+    * _triangle_fan_ : Triangles jointed using the first point.
+    * _quads_ : Disjointed quads.
+    * _quad_strip_ : Jointed quads.
+    * _polygon_ : Polygons.
 3. 'viewport' : _new section_
     Defines the camera view port.
 
@@ -614,9 +604,9 @@ Allows the definition of billboards that share the same material and dimensions.
     Defines the material used for the panel's border.
 8. 'border_position' : _value_
     Defines the border's position, can be one of:
-    * internal: The border is inside the overlay.
-    * middle: The border is half inside, half outside the overlay.
-    * external: The border is outside the overlay.
+    * _internal_ : The border is inside the overlay.
+    * _middle_ : The border is half inside, half outside the overlay.
+    * _external_ : The border is outside the overlay.
 9. 'border_size' : _4 reals_
     Defines the borders sizes (left right, top, bottom).
 10. 'pxl_border_size' : _2 ints_
@@ -650,19 +640,19 @@ Allows the definition of billboards that share the same material and dimensions.
     Defines the displayed text.
 8. 'text_wrapping' : _value_
     Defines the way the text is cut when a line overflows the overlay dimensions. Can be one of:
-    * none: The text is not cut (the part that overflows won't be displayed, though).
-    * break: The text is cut at the letter (the words will be cut).
-    * break_words: The text is cut at the word (the words remain uncut).
+    * _none_ : The text is not cut (the part that overflows won't be displayed, though).
+    * _break_ : The text is cut at the letter (the words will be cut).
+    * _break_words_ : The text is cut at the word (the words remain uncut).
 9. 'vertical_align' : _value_
     Defines the text vertical alignment:
-    * top: Align on top.
-    * center: Vertically center.
-    * bottom: Align on bottom.
+    * _top_ : Align on top.
+    * _center_ : Vertically center.
+    * _bottom_ : Align on bottom.
 10. 'horizontal_align' : _value_
     Defines the text horizontal alignment:
-    * left: Align on left.
-    * center: Horizontally center.
-    * right: Align on right.
+    * _left_ : Align on left.
+    * _center_ : Horizontally center.
+    * _right_ : Align on right.
 11. 'panel_overlay' : _name_ _new section_
     Defines a new section describing a simple panel children overlay.
 12. 'border_panel_overlay' : _name_ _new section_
@@ -691,28 +681,30 @@ Allows the definition of billboards that share the same material and dimensions.
     Defines the internal buffer dimensions.
 4. 'format' : _value_
     Defines the colour buffer pixel format. Can be one of :
-    * l8 : Luminance 8 bits, one 8 bits integral number.
-    * l16f : Luminance 16 bits, one 16 bits floating point number (half float).
-    * l32f : Luminance 32 bits, one 32 bits floating point number(float).
-    * al16 : Alpha + Luminance, two 8 bits integral number.
-    * al16f : Alpha + Luminance, two 16 bits floating point number (half float).
-    * al32f : Alpha + Luminance, two 32 bits floating point number (float).
-    * argb1555 : ARGB 16 bits, 1 bit for alpha and each other component on a 5 bits integer.
-    * rgb565 : RGB 16 bits, R and B on a 5 bits integer, G on a 6 bits integer.
-    * argb16 : ARGB 16 bits, each component on a 4 bits integer.
-    * rgb24 : RGB 24 bits, each component on a 8 bits integer.
-    * argb32 : ARGB 32 bits, each component on a 8 bits integer.
-    * argb16f : ARGB 64 bits, each component on a 16 bits floating point number (half float).
-    * rgb32f : RGB 96 bits, each component on a 32 bits floating point number (half float).
-    * argb32f : ARGB 128 bits, each component on a 32 bits floating point number (half float).
+    * _l8_ : Luminance 8 bits, one 8 bits integral number.
+    * _l16f_ : Luminance 16 bits, one 16 bits floating point number (half float).
+    * _l32f_ : Luminance 32 bits, one 32 bits floating point number(float).
+    * _al16_ : Alpha + Luminance, two 8 bits integral number.
+    * _al16f_ : Alpha + Luminance, two 16 bits floating point number (half float).
+    * _al32f_ : Alpha + Luminance, two 32 bits floating point number (float).
+    * _argb1555_ : ARGB 16 bits, 1 bit for alpha and each other component on a 5 bits integer.
+    * _rgb565_ : RGB 16 bits, R and B on a 5 bits integer, G on a 6 bits integer.
+    * _argb16_ : ARGB 16 bits, each component on a 4 bits integer.
+    * _rgb24_ : RGB 24 bits, each component on a 8 bits integer.
+    * _argb32_ : ARGB 32 bits, each component on a 8 bits integer.
+    * _argb16f_ : ARGB 64 bits, each component on a 16 bits floating point number (half float).
+    * _rgb32f_ : RGB 96 bits, each component on a 32 bits floating point number (half float).
+    * _argb32f_ : ARGB 128 bits, each component on a 32 bits floating point number (half float).
 5. 'depth' : _value_
     Defines the depth/stencil buffer pixel format. Can be one of :
-    * depth16 : Depth on a 16 bits integer.
-    * depth24 : Depth on a 24 bits integer.
-    * depth24s8 : Depth on a 24 bits integer, Stencil on a 8 bits integer.
-    * depth32 : Depth on a 32 bits integer.
-    * stencil1 : Stencil on 1 bit.
-    * stencil8 : Stencil on a 8 bits integer.
+    * _depth16_ : Depth on a 16 bits integer.
+    * _depth24_ : Depth on a 24 bits integer.
+    * _depth24s8_ : Depth on a 24 bits integer, Stencil on a 8 bits integer.
+    * _depth32fs8_ : Depth on a 32 bits floating point, Stencil on a 8 bits integer.
+    * _depth32_ : Depth on a 32 bits integer.
+    * _depth32f_ : Depth on a 32 bits floating point.
+    * _stencil1_ : Stencil on 1 bit.
+    * _stencil8_ : Stencil on a 8 bits integer.
 6. 'technique' : _name_ _optional parameters_
     Defines the render technique to use. The parameters depend on the chosen technique.
 7. 'postfx' : _value_
