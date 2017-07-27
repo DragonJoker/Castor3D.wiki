@@ -34,7 +34,7 @@ light "Light0"
 {
 	type directional
 	colour 1.0 1.0 1.0
-	intensity 0.0 0.8 1.0
+	intensity 0.8 1.0
 }
 </pre>
 
@@ -205,18 +205,14 @@ Les matériaux pouvant être multi-passes, il est possible de définir plusieurs
 
     Définit une nouvelle section concernant une texture.
     
-10. 'gl_shader_program' : _nouvelle section_
-
-    Définit une nouvelle section concernant un shader GLSL.
-    
-11. 'alpha_blend_mode' : _valeur_
+10. 'alpha_blend_mode' : _valeur_
 
     Nom du mode de mélange alpha, au choix parmi :
     * _none_ : Pas de mélange alpha.
     * _additive_ : Les alphas de la source et de la destination s'additionnent.
     * _multiplicative_ : Les alphas de la source et de la destination se multiplient.
     
-12. 'colour_blend_mode' : _valeur_
+11. 'colour_blend_mode' : _valeur_
 
     Nom du mode de mélange couleur, au choix parmi :
     * _none_ : Pas de mélange couleur.
@@ -238,14 +234,7 @@ Les matériaux pouvant être multi-passes, il est possible de définir plusieurs
 
     Définit la couleur de base.
     
-4. 'map_type' : _valeur_
-
-    Définit la façon dont l'image est appliquée sur l'objet :
-    * _none_ : aucun effet particulier.
-    * _reflexion_ : reflexion mapping.
-    * _sphere_ : sphere mapping.
-    
-5. 'alpha_func' : func : _valeur_ ref-val : _réel_
+4. 'alpha_func' : func : _valeur_ ref-val : _réel_
 
     Définit la fonction de gestion de l'alpha rejection pour la texture.
     Le second paramètre est la valeur de référence pour les calculs de transparence.
@@ -259,7 +248,7 @@ Les matériaux pouvant être multi-passes, il est possible de définir plusieurs
     * _greater_ : La couleur de l'échantillon est appliquée si sa transparence est supérieure au 2ème paramètre.
     * _never_ : La couleur de l'échantillon n'est jamais appliquée.
     
-6. 'rgb_blend' : func : _valeur_ Arg0 : _valeur_ Arg1 : _valeur_
+5. 'rgb_blend' : func : _valeur_ Arg0 : _valeur_ Arg1 : _valeur_
 
     Définit le comportement de la texture lors du mélange des couleurs.
     Le premier paramètre est la fonction de mélange, les 2ème et 3ème paramètres sont les opérandes (Arg0 et Arg1) de la fonction.
@@ -284,7 +273,7 @@ Les matériaux pouvant être multi-passes, il est possible de définir plusieurs
     * _diffuse_ : 
     * _previous_ : 
     
-7. 'alpha_blend' : func : _valeur_ Arg0 : _valeur_ Arg1 : _valeur_
+6. 'alpha_blend' : func : _valeur_ Arg0 : _valeur_ Arg1 : _valeur_
 
     Définit le comportement de la texture lors du mélange de la transparence.
     Le premier paramètre est la fonction de mélange, les 2ème et 3ème paramètres sont les opérandes de la fonction.
@@ -307,18 +296,22 @@ Les matériaux pouvant être multi-passes, il est possible de définir plusieurs
     * _diffuse_ : 
     * _previous_ : 
     
-8. 'channel' : _valeur_
+7. 'channel' : _valeur_
 
     Le canal auquel est associée la texture. Peut prendre les valeurs suivantes :
     * _colour_ : Couleur de base.
-    * _ambient_ : Eclairage ambiante de base.
-    * _diffuse_ : Eclairage diffus de base.
+    * _ambient_ : Couleur ambiante.
+    * _diffuse_ : Couleur diffuse.
     * _normal_ : Normales.
-    * _specular_ : Eclairage spéculaire.
+    * _specular_ : Réflexion spéculaire.
     * _opacity_ : Opacité.
     * _gloss_ : Exposant lumineux pour les calculs de spéculaire.
+    * _albedo_ : Couleur de base pour le PBR Metallic/Roughness.
+    * _roughness_ : Rugosité pour le PBR Metallic/Roughness.
+    * _metallic_ : Degré de métallique (0 -> diélectrique, 1 -> métallique) pour le PBR Metallic/Roughness.
+    * _glossiness_ : Lissage pour le PBR Specular/Glossiness.
     
-9. 'sampler' : _nom_
+8. 'sampler' : _nom_
 
     Définit l'échantillonneur pour la texture.
 
@@ -527,6 +520,13 @@ Les matériaux pouvant être multi-passes, il est possible de définir plusieurs
 14. 'animated_object_group' : _nouvelle section_
 
     Définit un groupe d'objets animés avec des animations communes.
+    
+15. 'materials' : _valeur_
+
+    Nom du type de matériaux de la scène, peut être :
+    * _legacy_ : matériaux de type standard.
+    * _pbr_metallic_roughness_ : matériaux de type PBR Metallic/Roughness.
+    * _pbr_specular_glossiness_ : matériaux de type PBR Specular/Glossiness.
 
 
 ### K - Sections 'scene_node' et 'camera_node'
