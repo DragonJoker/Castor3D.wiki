@@ -57,7 +57,7 @@ Sections
 
 The file is split into sections, defined as follows :
 
-    [section_type] "[section_name]"
+     "[section_name]"
     {
         // Section description
     }
@@ -86,6 +86,8 @@ Some sections can have child subsections :
     }
 
 #### Sections list
+
+The possible sections are the following:
 
 1.  'sampler'
 
@@ -212,7 +214,7 @@ Some sections can have child subsections :
         colour is defined as the average of the texture edge colour and
         the border colour.
 
-10. 'border\_colour' : *colour*
+10. 'border\_colour' : *rgba\_colour*
 
     Defines the non textured border colour.
 
@@ -231,48 +233,48 @@ subsection.
 
 #### 'pass' section
 
-1.  'diffuse' : *colour*
+1.  'diffuse' : *rgb\_colour*
 
     Defines diffuse colour of the pass (legacy materials only).
 
-2.  'albedo' : *colour*
+2.  'albedo' : *rgb\_colour*
 
     Defines albedo colour of the pass (not available on legacy
     materials).
 
-3.  'specular' : *colour*
+3.  'specular' : *rgb\_colour*
 
     Defines specular colour of the pass (not available with
     metallic/roughness materials).
 
-4.  'metallic' : *colour*
+4.  'metallic' : *real (between 0 and 1)*
 
     Defines the metallness of the pass (metallic/roughness materials
     only).
 
-5.  'shininess' : *1 real*
+5.  'shininess' : *real (between 0 and 128)*
 
     Defines the specular exponent of the pass (legacy materials only).
 
-6.  'glossiness' : *1 real*
+6.  'glossiness' : *real (between 0 and 1)*
 
     Defines the glossiness of the pass (specular/glossiness materials
     only).
 
-7.  'roughness' : *1 real*
+7.  'roughness' : *real (between 0 and 1)*
 
     Defines the roughness of the pass (metallic/roughness materials
     only).
 
-8.  'ambient' : *real*
+8.  'ambient' : *real (between 0 and 1)*
 
     Defines ambient factor of the pass (legacy materials only).
 
-9.  'emissive' : *real*
+9.  'emissive' : *real (between 0 and 1)*
 
     Defines emissive factor of the pass.
 
-10. 'alpha' : *1 real*
+10. 'alpha' : *real (between 0 and 1)*
 
     Defines the global alpha value for the pass.
 
@@ -342,9 +344,11 @@ subsection.
     -   *multiplicative* : Source and destination colour values are
         multiplied.
 
-16. 'alpha\_func' : *value*
+16. 'alpha\_func' : func : *value* ref-val: *real*
 
-    Defines the comparison func for alpha value, in alpha rejection:
+    Defines the way alpha rejection is applied to the texture. The
+    second parameter is the reference value used in alpha rejection
+    function. The first parameter values can be :
 
     -   *always* : The sample colour is always applied.
 
@@ -407,35 +411,7 @@ subsection.
 
     -   *sphere* : sphere mapping.
 
-5.  'alpha\_func' : func : *value* ref-val: *real*
-
-    Defines the way alpha rejection is applied to the texture. The
-    second parameter is the reference value used in alpha rejection
-    function. The first parameter values can be :
-
-    -   *always* : The sample colour is always applied.
-
-    -   *less* : The sample colour is applied if its alpha component is
-        less than the second parameter.
-
-    -   *less\_or\_equal* : The sample colour is applied if its alpha
-        component is less than or equal to the second parameter.
-
-    -   *equal* : The sample colour is applied if its alpha component is
-        equal to the second parameter.
-
-    -   *not\_equal* : The sample colour is applied if its alpha
-        component is different from the second parameter.
-
-    -   *greater\_or\_equal* : The sample colour is applied if its alpha
-        component is greater than or equal to the second parameter.
-
-    -   *greater* : The sample colour is applied if its alpha component
-        is greater than the second parameter.
-
-    -   *never* : The sample colour is never applied.
-
-6.  'rgb\_blend' : func : *value* Arg0 : *value* Arg1 : *value*
+5.  'rgb\_blend' : func : *value* Arg0 : *value* Arg1 : *value*
 
     Defines the texture behaviour during colour blending. The first
     parameter is the blending function, the two other ones are the
@@ -480,7 +456,7 @@ subsection.
 
     -   *previous* :
 
-7.  'alpha\_blend' : func : *value* Arg0 : *value* Arg1 : *value*
+6.  'alpha\_blend' : func : *value* Arg0 : *value* Arg1 : *value*
 
     Defines the texture behaviour during alpha blending. The first
     parameter is the blending function, the two other ones are the
@@ -517,7 +493,7 @@ subsection.
 
     -   *previous* :
 
-8.  'channel' : *value*
+7.  'channel' : *value*
 
     The channel at which the texture is bound. Can be one of the
     following :
@@ -536,7 +512,7 @@ subsection.
 
     -   *gloss* : Specular exponent.
 
-9.  'sampler' : *name*
+8.  'sampler' : *name*
 
     Defines the sampler object used by the texture.
 
@@ -760,7 +736,7 @@ subsection.
 
 1.  'factor' : *vec4f*
 
-    Defines the three RGB components of the colour, and the the fourth
+    Defines the three RGB components of the colour, and the fourth
     component is used for the exponent of that colour.
 
 ### 'font' section
@@ -862,18 +838,18 @@ subsection.
 
     Defines the fog type for the scene. Possible values are:
 
-    -   linear: Fog intensity increases linearly with distance to
+    -   *linear*: Fog intensity increases linearly with distance to
         camera.
 
-    -   exponential: Fog intensity increases exponentially with distance
-        to camera.
+    -   *exponential*: Fog intensity increases exponentially with
+        distance to camera.
 
-    -   squared\_exponential: Fog intensity increases even more with
+    -   *squared\_exponential*: Fog intensity increases even more with
         distance to camera.
 
 21. 'fog\_density' : *real*
 
-    Defines the fog intensity, which is multiplied by the distance,
+    Defines the fog density, which is multiplied by the distance,
     according to chosen fog type.
 
 22. 'hdr\_config' : *real*
@@ -929,23 +905,28 @@ subsection.
 
 3.  'intensity' : *2 reals*
 
-    Defines the ambient, diffuse, and specular intensities for this
-    source.
+    Defines the diffuse and specular intensities for this source.
 
 4.  'attenuation' : *3 reals*
 
     Defines the three attenuation components : constant, linear and
     quadratic. This attenuation is computed from the distance to the
-    light source. Only for spot\_light and point\_light.
+    light source.
+
+    Only for spot\_light and point\_light.
 
 5.  'cut\_off' : *real*
 
-    Defines the angle of the emission cone. Only for spot\_light.
+    Defines the angle of the emission cone.
+
+    Only for spot\_light.
 
 6.  'exponent' : *real*
 
     Defines the attenuation computed with the distance from the emission
-    cone centre. Only for spot\_light.
+    cone centre.
+
+    Only for spot\_light.
 
 7.  'parent' : *name*
 
@@ -1020,8 +1001,8 @@ dimensions.
 
     Defines the type of billboard. Possible values are:
 
-    -   *cylindrical*: The billboard faces the camera, except for Y
-        axis.
+    -   *cylindrical*: The billboard faces the camera, except for their
+        Y axis, which remains still.
 
     -   *spherical*: The billboard faces the camera on all axes.
 
@@ -1035,7 +1016,9 @@ dimensions.
 
 ##### 'positions' section
 
-1.  'pos' : *3 reals* Defines the relative position of a billboard.
+1.  'pos' : *3 reals*
+
+    Defines the relative position of a billboard.
 
 #### 'camera' section
 
@@ -1145,7 +1128,7 @@ dimensions.
     Defines the time scale of the animation (can be negative, the
     animation will then be played backwards).
 
-#### 'mesh' section
+### 'mesh' section
 
 1.  'type' : *name*
 
@@ -1217,7 +1200,7 @@ dimensions.
     plug-in algorithm. The second parameter is the application count of
     the algorithm (its applied recursively).
 
-##### 'submesh' section
+#### 'submesh' section
 
 1.  'vertex' : *3 reals*
 
@@ -1568,29 +1551,22 @@ dimensions.
 
     -   *stencil8* : Stencil on a 8 bits integer.
 
-6.  'technique' : *name* *optional parameters*
-
-    Defines the render technique to use. The parameters depend on the
-    chosen technique.
-
-7.  'postfx' : *value*
+6.  'postfx' : *value*
 
     Defines a post render effect to use. The parameters depend on the
     chosen effect.
 
-8.  'stereo' : *boolean*
+7.  'stereo' : *boolean*
 
     Tells if we use stereoscopic display mode.
 
-9.  'tone\_mapping' : *name*
+8.  'tone\_mapping' : *name*
 
     Defines the tone mapping operator to use with the render target.
 
-10. 'ssao' : *new section*
+9.  'ssao' : *new section*
 
     Defines a new section describing the Screen Space Ambient Occlusion.
-
-    Defines the tone mapping operator to use with the render target.
 
 #### 'ssao' section
 
